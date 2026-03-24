@@ -1,5 +1,5 @@
 Barcodes start with 1290 for fruit, 3478 for snacks, 5656 for mains, 7834 for drinks, or 9012 for miscs
-Each barcode has 8 digits that are mandatory, the final 4 are random
+Each barcode has 8 mandatory digits, and the final 3 are random. The barcode I'm using is a UPC-A, generated in the link: https://barcode.tec-it.com/en/UPCA
 
 Product Barcodes:
 Raspberry = 12902789
@@ -19,6 +19,6 @@ Lighter = 90129025
 Mints = 90129234
 
 Special Barcodes:
-Adult code is 285904205839
-Payment code is 395028573021
-Management code is 156329614470
+Adult code is 28590420583
+Payment code is 39502857302
+Management code is 15632961447

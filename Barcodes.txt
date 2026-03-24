@@ -1,0 +1,24 @@
+Barcodes start with 1290 for fruit, 3478 for snacks, 5656 for mains, 7834 for drinks, or 9012 for miscs
+Each barcode has 8 digits that are mandatory, the final 4 are random
+
+Product Barcodes:
+Raspberry = 12902789
+Strawberry = 12902048
+Raisels = 12902463
+ChocolateIceCream = 34782347
+VanillaIceCream = 34785892
+IceCreamSandwich = 34782932
+Hamburger = 56565289
+Taco = 56562363
+Hotdog = 56569834
+Pepsi = 78343495
+BigGulp = 78349034
+Beer = 78342839
+LotteryTicket = 90129020
+Lighter = 90129025
+Mints = 90129234
+
+Special Barcodes:
+Adult code is 285904205839
+Payment code is 395028573021
+Management code is 156329614470

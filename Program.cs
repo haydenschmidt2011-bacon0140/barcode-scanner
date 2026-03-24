@@ -13,6 +13,7 @@ while (status == Management.Status.Idle)
         temp = Console.ReadLine();
         if (int.TryParse(temp, out bar))
         {
+            bar /= 10000;
             switch(bar)
             {
                 case 12902789:

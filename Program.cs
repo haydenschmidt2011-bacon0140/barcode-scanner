@@ -1,13 +1,13 @@
 Management Prices = new Management(0.75f, 0.75f, 0.5f, 2, 2, 1.25f, 4, 4.25f, 3.75f, 1.5f, 3.25f, 2.5f, 5, 2.5f, 1.75f);
-Management.Status status = Management.Status.Idle;
+Status status = Status.Idle;
 string temp;
 int bar;
 float cost = 0;
-while (status == Management.Status.Idle)
+while (status == Status.Idle)
 {
     List<string> cart = new List<string>();
-    status = Management.Status.Using;
-    while (status != Management.Status.CheckingOut18 || status != Management.Status.CheckingOutNot18)
+    status = Status.Using;
+    while (status != Status.CheckingOut18 || status != Status.CheckingOutNot18)
     {
         Console.WriteLine("Welcome To Corney's Cornerstore!\nScan The Items, Type Pay To Purchase Them, Type Help For A List Of Commands, And Press Enter To Put In A Command Or Item!");
         temp = Console.ReadLine();
@@ -76,7 +76,7 @@ while (status == Management.Status.Idle)
                     temp = Console.ReadLine();
                     if (temp == "285904205839")
                     {
-                        status = Management.Status.CheckingOut18;
+                        status = Status.CheckingOut18;
                     }
                     else
                     {
@@ -92,7 +92,7 @@ while (status == Management.Status.Idle)
                 } 
                 else
                 {
-                    status = Management.Status.CheckingOutNot18;
+                    status = Status.CheckingOutNot18;
                 }
             }
             else if (temp.Contains("Help"))
@@ -101,7 +101,7 @@ while (status == Management.Status.Idle)
                 temp = Console.ReadLine();
                 if (temp.Contains("/broke") || temp.Contains("/Broke"))
                 {
-                    status = Management.Status.Broke;
+                    status = Status.Broke;
                     break;
                 }
                 else if (temp.Contains("/clear") || temp.Contains("/Clear"))
@@ -122,7 +122,7 @@ while (status == Management.Status.Idle)
                     temp = Console.ReadLine();
                     if (temp == "156329614470")
                     {
-                        status = Management.Status.Shutdown;
+                        status = Status.Shutdown;
                         break;
                     }
                 }
@@ -204,13 +204,13 @@ while (status == Management.Status.Idle)
     Console.Clear();
     cart.Clear();
     cost = 0;    
-    status = Management.Status.Idle;
+    status = Status.Idle;
 }
-if (status == Management.Status.Broke)
+if (status == Status.Broke)
 {
     Console.WriteLine("Waiting To Be Fixed...");
 }
-else if (status == Management.Status.Shutdown)
+else if (status == Status.Shutdown)
 {
     Console.WriteLine("Shutting Down...");
 }

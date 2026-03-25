@@ -19,13 +19,4 @@ class Management
         this.lighter = light;
         this.mints = mint;
     }
-    public enum Status
-    {
-        CheckingOut18,
-        CheckingOutNot18, 
-        Using,
-        Idle,
-        Broke,
-        Shutdown
-    }
 }

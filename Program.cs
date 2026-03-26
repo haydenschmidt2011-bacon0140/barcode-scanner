@@ -7,7 +7,7 @@ while (status == Status.Idle)
 {
     List<string> cart = new List<string>();
     status = Status.Using;
-    while (status != Status.CheckingOut18 || status != Status.CheckingOutNot18)
+    while (status != Status.CheckingOut18 || status != Status.CheckingOutNot18 || status != Status.Broke || status != Status.Shutdown)
     {
         Console.WriteLine("Welcome To Corney's Cornerstore!\nScan The Items, Type Pay To Purchase Them, Type Help For A List Of Commands, And Press Enter To Put In A Command Or Item!");
         temp = Console.ReadLine();
@@ -95,9 +95,9 @@ while (status == Status.Idle)
                     status = Status.CheckingOutNot18;
                 }
             }
-            else if (temp.Contains("Help"))
+            else if (temp.Contains("Help") || temp.Contains("help"))
             {
-                Console.WriteLine("\tFor Customers:\nTo Report A Malfunction, Type /broke\nTo Clear Your Cart, Type /clear\nTo Remove Your Last Item, Type /remove\nTo View Your Cart, Type /view\tFor Management:\nFor Shutdown, Type /shutdown");
+                Console.WriteLine("\tFor Customers:\nTo Report A Malfunction, Type /broke\nTo Clear Your Cart, Type /clear\nTo Remove Your Last Item, Type /remove\nTo View Your Cart, Type /view\n\tFor Management:\nFor Shutdown, Type /shutdown");
                 temp = Console.ReadLine();
                 if (temp.Contains("/broke") || temp.Contains("/Broke"))
                 {
@@ -107,6 +107,7 @@ while (status == Status.Idle)
                 else if (temp.Contains("/clear") || temp.Contains("/Clear"))
                 {
                     cart.Clear();
+                    Console.Clear();
                 }
                 else if (temp.Contains("/remove") || temp.Contains("/Remove"))
                 {

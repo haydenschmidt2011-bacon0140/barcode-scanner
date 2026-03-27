@@ -5,5 +5,6 @@ public enum Status
     Using,
     Idle,
     Broke,
-    Shutdown
+    Shutdown,
+    DecliningPayment
 }

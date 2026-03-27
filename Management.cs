@@ -1,5 +1,6 @@
 class Management
 {
+    public Status status;
     public float raspberry, strawberry, raisels, chocolateIceCream, vanillaIceCream, iceCreamSandwich, hamburger, taco, hotdog, pepsi, bigGulp, beer, lotteryTicket, lighter, mints;
     public Management (float rasp, float strb, float rais, float CIC, float VIC, float ICS, float hamb, float taco, float hotd, float psi, float big, float beer, float ltkt, float light, float mint)
     {
@@ -105,6 +106,11 @@ class Management
             {
                 Console.WriteLine("Payment Accepted, Thank You For Shopping At Corney's Cornerstore!");
                 Console.Clear();
+            }
+            else if (temp == "/Decline" || temp == "/decline")
+            {
+                Console.WriteLine("Payment Terminated. Please Wait For A Member To Grab Your Item's And Have A Nice Day!");
+                status = Status.DecliningPayment;
             }
             else
             {

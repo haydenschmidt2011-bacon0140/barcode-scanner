@@ -65,8 +65,11 @@ while (status == Status.Idle)
         {
             Management.tryPay(temp);
         }
-        cost = 0;    
-        status = Status.Idle;
+        if (Management.status != Status.DecliningPayment)
+        {
+            cost = 0;    
+            status = Status.Idle;
+        }
     }
 }
 if (status == Status.Broke)

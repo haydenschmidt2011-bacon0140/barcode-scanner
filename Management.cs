@@ -74,7 +74,7 @@ class Management
         {
             Console.WriteLine("Scan Your ID To Purchase Alcohol");
             temp = Console.ReadLine();
-            if (temp == "285904205839")
+            if (temp == "285904205830")
             {
                 return Status.CheckingOut18;
             }
@@ -94,6 +94,22 @@ class Management
         else
         {
             return Status.CheckingOutNot18;
+        }
+    }
+    public void tryPay(string temp)
+    {
+        int bar = 0;
+        if (int.TryParse(temp, out bar))
+        {
+            if (temp == "395028573026")
+            {
+                Console.WriteLine("Payment Accepted, Thank You For Shopping At Corney's Cornerstore!");
+                Console.Clear();
+            }
+            else
+            {
+                Console.WriteLine("Payment Declined, Please Try Again");
+            }
         }
     }
 }

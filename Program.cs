@@ -1,6 +1,4 @@
-using System.ComponentModel.Design;
-
-Management Prices = new Management(0.75f, 0.75f, 0.5f, 2, 2, 1.25f, 4, 4.25f, 3.75f, 1.5f, 3.25f, 2.5f, 5, 2.5f, 1.75f);
+Management Management = new Management(0.75f, 0.75f, 0.5f, 2, 2, 1.25f, 4, 4.25f, 3.75f, 1.5f, 3.25f, 2.5f, 5, 2.5f, 1.75f);
 Status status = Status.Idle;
 string temp;
 int bar;
@@ -16,11 +14,11 @@ while (status == Status.Idle)
         temp = Console.ReadLine();
         if (int.TryParse(temp, out bar))
         {
-            cart.Add(Prices.getItem(bar));
+            cart.Add(Management.getItem(bar));
         }
         else if (temp.Contains("Pay") || temp.Contains("pay"))
         {
-            status = Prices.checkOut(temp, cart);
+            status = Management.checkOut(temp, cart);
         }
         else if (temp.Contains("help") || temp.Contains("Help"))
         {
@@ -58,17 +56,19 @@ while (status == Status.Idle)
                 Console.WriteLine("Invalid Input");
             }
         }
-    }
     if (status == Status.CheckingOut18 || status == Status.CheckingOutNot18)
     {
-        cost = Prices.sumCart(cart);
-        Console.WriteLine("You Owe $" + cost);
-        Console.Clear();
-        cart.Clear();
+        cost = Management.sumCart(cart);
+        Console.WriteLine("You Owe $" + cost, "Enter Your Credit Card Number To Pay");
+        temp = Console.ReadLine();
+        while (status == Status.CheckingOut18 || status == Status.CheckingOutNot18)
+        {
+            Management.tryPay(temp);
+        }
         cost = 0;    
         status = Status.Idle;
     }
-
+}
 if (status == Status.Broke)
 {
     Console.WriteLine("Waiting To Be Fixed...");

@@ -7,9 +7,9 @@ while (status == Status.Idle)
 {
     List<string> cart = new List<string>();
     status = Status.Using;
-    while (status != Status.CheckingOut18 || status != Status.CheckingOutNot18 || status != Status.Broke || status != Status.Shutdown)
+    Console.WriteLine("Welcome To Corney's Cornerstore!\nScan The Items, Type Pay To Purchase Them, Type Help For A List Of Commands, And Press Enter To Put In A Command Or Item!\n");
+    while (status == Status.Using)
     {
-        Console.WriteLine("Welcome To Corney's Cornerstore!\nScan The Items, Type Pay To Purchase Them, Type Help For A List Of Commands, And Press Enter To Put In A Command Or Item!");
         temp = Console.ReadLine();
         if (int.TryParse(temp, out bar))
         {
@@ -88,6 +88,7 @@ while (status == Status.Idle)
                                 cart.RemoveAt(counter);
                             }
                         }
+                        status = Status.CheckingOutNot18;
                     }
                 } 
                 else
@@ -95,42 +96,36 @@ while (status == Status.Idle)
                     status = Status.CheckingOutNot18;
                 }
             }
-            else if (temp.Contains("Help") || temp.Contains("help"))
+            else if (temp.Contains("help") || temp.Contains("Help"))
+        {
+            Console.WriteLine("\tFor Customers:\nTo Report A Malfunction, Type /broke\nTo Clear The Cart, Type /clear\nTo Remove The Last Item Scanned, Type /remove\nTo View The Cart, Type /view\n\n\tFor Management:\nTo Shutdown The System, Type /shutdown\n");
+        }
+        else if (temp.Contains("/broke") || temp.Contains("/Broke"))
+        {
+            status = Status.Broke;
+        }
+        else if (temp.Contains("/clear") || temp.Contains("/Clear"))
+        {
+            cart.Clear();
+            Console.Clear();
+            Console.WriteLine("Welcome To Corney's Cornerstore!\nScan The Items, Type Pay To Purchase Them, Type Help For A List Of Commands, And Press Enter To Put In A Command Or Item!\n");
+        }
+        else if (temp.Contains("/remove") || temp.Contains("/Remove"))
+        {
+            cart.RemoveAt(cart.Count - 1);
+        }
+        else if (temp.Contains("/view") || temp.Contains("/View"))
+        {
+            Console.WriteLine(string.Join(", ", cart));
+        }
+        else if (temp.Contains("/shutdown") || temp.Contains("/Shutdown"))
+        {
+            Console.WriteLine("Scan/Enter The Management Code");
+            temp = Console.ReadLine();
+            if (temp == "156329614470")
             {
-                Console.WriteLine("\tFor Customers:\nTo Report A Malfunction, Type /broke\nTo Clear Your Cart, Type /clear\nTo Remove Your Last Item, Type /remove\nTo View Your Cart, Type /view\n\tFor Management:\nFor Shutdown, Type /shutdown");
-                temp = Console.ReadLine();
-                if (temp.Contains("/broke") || temp.Contains("/Broke"))
-                {
-                    status = Status.Broke;
-                    break;
-                }
-                else if (temp.Contains("/clear") || temp.Contains("/Clear"))
-                {
-                    cart.Clear();
-                    Console.Clear();
-                }
-                else if (temp.Contains("/remove") || temp.Contains("/Remove"))
-                {
-                    cart.RemoveAt(-1);
-                }
-                else if (temp.Contains("/view") || temp.Contains("/view"))
-                {
-                    Console.WriteLine(cart);
-                }
-                else if (temp.Contains("/shutdown") || temp.Contains("/Shutdown"))
-                {
-                    Console.WriteLine("Scan/Enter The Management Code");
-                    temp = Console.ReadLine();
-                    if (temp == "156329614470")
-                    {
-                        status = Status.Shutdown;
-                        break;
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Command Not Found");
-                }
+                status = Status.Shutdown;
+            }
             }
             else
             {
@@ -138,74 +133,77 @@ while (status == Status.Idle)
             }
         }
     }
-    foreach (string x in cart)
+    if (status == Status.CheckingOut18 || status == Status.CheckingOutNot18)
     {
-        if (x == "Beer")
+        foreach (string x in cart)
         {
-            cost += Prices.beer;
-        }
-        if (x == "Big Gulp")
-        {
+            if (x == "Beer")
+            {
+                cost += Prices.beer;
+            }
+            if (x == "Big Gulp")
+            {
             cost += Prices.bigGulp;
+            }
+            if (x == "Chocolate Ice Cream")
+            {
+                cost += Prices.chocolateIceCream;
+            }
+            if (x == "Hamburger")
+            {
+                cost += Prices.hamburger;
+            }
+            if (x == "Hot Dog")
+            {
+                cost += Prices.hotdog;
+            }
+            if (x == "Ice Cream Sandwich")
+            {
+                cost += Prices.iceCreamSandwich;
+            }
+            if (x == "Lighter")
+            {
+                cost += Prices.lighter;
+            }
+            if (x == "Lottery Ticket")
+            {
+                cost += Prices.lotteryTicket;
+            }
+            if (x == "Mints")
+            {
+                cost += Prices.mints;
+            }
+            if (x == "Pepsi")
+            {
+                cost += Prices.pepsi;
+            }
+            if (x == "Raisels")
+            {
+                cost += Prices.raisels;
+            }
+            if (x == "Raspberry")
+            {
+                cost += Prices.raspberry;
+            }
+            if (x == "Strawberry")
+            {
+                cost += Prices.strawberry;
+            }
+            if (x == "Taco")
+            {
+                cost += Prices.taco;
+            }
+            if (x == "Vanilla Ice Cream")
+            {
+                cost += Prices.vanillaIceCream;
+            }
         }
-        if (x == "Chocolate Ice Cream")
-        {
-            cost += Prices.chocolateIceCream;
-        }
-        if (x == "Hamburger")
-        {
-            cost += Prices.hamburger;
-        }
-        if (x == "Hot Dog")
-        {
-            cost += Prices.hotdog;
-        }
-        if (x == "Ice Cream Sandwich")
-        {
-            cost += Prices.iceCreamSandwich;
-        }
-        if (x == "Lighter")
-        {
-            cost += Prices.lighter;
-        }
-        if (x == "Lottery Ticket")
-        {
-            cost += Prices.lotteryTicket;
-        }
-        if (x == "Mints")
-        {
-            cost += Prices.mints;
-        }
-        if (x == "Pepsi")
-        {
-            cost += Prices.pepsi;
-        }
-        if (x == "Raisels")
-        {
-            cost += Prices.raisels;
-        }
-        if (x == "Raspberry")
-        {
-            cost += Prices.raspberry;
-        }
-        if (x == "Strawberry")
-        {
-            cost += Prices.strawberry;
-        }
-        if (x == "Taco")
-        {
-            cost += Prices.taco;
-        }
-        if (x == "Vanilla Ice Cream")
-        {
-            cost += Prices.vanillaIceCream;
-        }
-    }
     Console.WriteLine("You Owe $" + cost);
     Console.Clear();
     cart.Clear();
     cost = 0;    
     status = Status.Idle;
+    }
 }
 if (status == Status.Broke)
 {
